@@ -33,7 +33,7 @@ test('games pay 300 a day over all devices', () => {
 test('balance and today', () => {
   const pays = [1, 2].map(n => ({ key: `study:${D}:${n}`, n: 300, date: D, why: 'x' })).concat({ key: `study:${D}:r1`, n: 150, date: D, why: 'x' });
   assert.equal(balance(pays, [{ price: 500 }]), 250);
-  assert.deepEqual(dayWork(pays, D), { study: 2, review: 1, diary: 0, game: 0 });
+  assert.deepEqual(dayWork(pays, D), { study: 2, review: 1, diary: 0, focus: 0, game: 0 });
 });
 
 test('ranks go up to the last item', () => {

@@ -13,6 +13,7 @@ const JOBS = [
   { kind: 'study', re: new RegExp(`^study:${DAY}:[1-3]$`), n: 300, why: '공부 한 줄' },
   { kind: 'review', re: new RegExp(`^study:${DAY}:r[12]$`), n: 150, why: '복습' },
   { kind: 'diary', re: new RegExp(`^diary:${DAY}$`), n: 200, why: '일기' },
+  { kind: 'focus', re: new RegExp(`^focus:${DAY}:[1-4]$`), n: 200, why: '집중 한 판' },
 ];
 // what one thing done in another app is worth here; id is the one that app gave its bones (js/bones.js)
 export function wageOf(id) {
@@ -42,7 +43,7 @@ export function payLines(pays) {
 export const balance = (pays, buys) => payLines(pays).reduce((a, p) => a + p.n, 0) - buys.reduce((a, b) => a + (+b.price || 0), 0);
 export function dayWork(pays, t) {
   const mine = pays.filter(p => p.date === t), n = kind => mine.filter(p => JOBS.find(j => j.kind === kind).re.test(p.key)).length;
-  return { study: n('study'), review: n('review'), diary: n('diary'), game: payLines(mine).filter(l => l.why === '오락실 알바').reduce((a, l) => a + l.n, 0) };
+  return { study: n('study'), review: n('review'), diary: n('diary'), focus: n('focus'), game: payLines(mine).filter(l => l.why === '오락실 알바').reduce((a, l) => a + l.n, 0) };
 }
 
 /* ---------- the customer ---------- */
