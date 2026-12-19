@@ -9,7 +9,7 @@ import { DRAW, dress, SLOTS } from '../js/wear.js';
 const D = '2026-12-19';
 test('wages by what was done', () => {
   assert.equal(wageOf(`study:${D}:1`).n, 300); assert.equal(wageOf(`study:${D}:r2`).n, 150); assert.equal(wageOf(`diary:${D}`).n, 200);
-  assert.equal(wageOf(`study:${D}:1`).date, D);
+  assert.equal(wageOf(`study:${D}:1`).date, D); assert.equal(wageOf(`arcade:${D}:3`).n, 150); assert.equal(wageOf(`arcade:${D}:4`), null);
   for (const id of [`study:${D}:4`, `study:${D}:r3`, `diary-streak:${D}`, `walk:${D}`, 'med:1', '', undefined, null]) assert.equal(wageOf(id), null, String(id));
 });
 
@@ -33,7 +33,7 @@ test('games pay 300 a day over all devices', () => {
 test('balance and today', () => {
   const pays = [1, 2].map(n => ({ key: `study:${D}:${n}`, n: 300, date: D, why: 'x' })).concat({ key: `study:${D}:r1`, n: 150, date: D, why: 'x' });
   assert.equal(balance(pays, [{ price: 500 }]), 250);
-  assert.deepEqual(dayWork(pays, D), { study: 2, review: 1, diary: 0, focus: 0, game: 0 });
+  assert.deepEqual(dayWork(pays, D), { study: 2, review: 1, diary: 0, focus: 0, job: 0, game: 0 });
 });
 
 test('ranks go up to the last item', () => {

@@ -10,6 +10,7 @@ const JOBS = [
   ['review', '복습', 2, '한 번에 150원', '../kolong-desk/#study'],
   ['diary', '일기', 1, '한 편에 200원', '../kolong-diary/'],
   ['focus', '집중', 4, '한 판에 200원', '../kolong-desk/focus.html'],
+  ['job', '오늘의 알바', 3, '하나에 150원', '../kolong-arcade/'],
   ['game', '오락실 알바', GAME_MAX, '잘할수록 많이', '../kolong-arcade/#run'],
 ];
 const SHOW = 40;
