@@ -1,5 +1,5 @@
 // Entry point: the shared frame (shell.js) around three screens; two of them share the fitting room.
-import { ST, loadStore, persistNow, onChange } from './store.js';
+import { ST, loadStore, onChange } from './store.js';
 import { sync, sync$, onSync } from './drive.js';
 import { won } from './core.js';
 import { $, toast, nav } from './ui.js';
@@ -32,8 +32,6 @@ function payday() {
   const n = collect();
   if (n > 0) toast(`월급 ${won(n)} 들어왔어요`, 3.2);
 }
-// store.js saves 120ms later; leaving for another page within that time would lose a purchase
-onChange(persistNow);
 onChange(tellMeadow);
 onSync(what => { if (what === 'remote') { tellMeadow(); VIEWS[view].enter(); } });
 // Another tab may have written since this one was last looked at: read again before touching anything.
