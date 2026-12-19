@@ -1,0 +1,29 @@
+{
+ "name": "코롱이 명품관",
+ "short_name": "코롱이 명품관",
+ "description": "공부하고 번 월급으로 코롱이에게 명품을 입히는 백화점",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "lang": "ko",
+ "background_color": "#f8e9e4",
+ "theme_color": "#f8e9e4",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+/* 코롱이 명품관: plum velvet and brass over cream. The fitting room stays on top while the shelves scroll under it. */
+:root{--sky:#f8e9e4;--sky-2:#fff8f1;--plum:#6d2c55;--brass:#e9b949;--wood:#d9a58f;--price:#b3294f}
+html{background:var(--sky-2)} /* else the body gradient starts over on every screen height */
+.status-top{margin:0 0 6px;min-height:1.4em}
+#app>#status{flex:none} /* a row of its own here, so it must not stretch down the column */
+#streak{background:var(--plum);color:#fff;font-variant-numeric:tabular-nums}
+
+/* fitting room */
+#room{position:sticky;top:0;z-index:4;margin:0 -18px 12px;background:var(--sky-2);box-shadow:0 6px 16px rgb(109 44 85/.18)}
+#stage{display:block;width:100%;height:clamp(200px,36svh,290px);cursor:pointer;touch-action:manipulation}
+#stageSay{position:absolute;top:calc(clamp(200px,36svh,290px) - 46px);left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:84%;padding:.45em .9em;border:2px solid var(--navy);border-radius:16px;background:#fff;font-weight:600;font-size:.95rem;line-height:1.4;text-align:center;text-wrap:balance;word-break:keep-all;pointer-events:none}
+#buyBar{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 18px;border-top:2px solid var(--navy);background:#fff}
+#buyBar p{flex:1;min-width:0;margin:0;line-height:1.35}
+#buyBar b{display:block;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+#buyBar small{color:var(--ink-soft);font-size:.88rem;font-weight:500}
+#buyBar .btn{flex:none;min-height:50px;font-size:1.05rem;text-decoration:none;text-align:center}
+#buyBar .buy{background:var(--price);font-weight:800}
+#buyBar .work{display:grid;place-content:center;padding:.2em 1.3em;background:var(--navy);line-height:1.25}
+#buyBar .work small{color:#ffd9e2;font-size:.78rem}
+.mine{flex:none;font-weight:700;color:var(--plum)}
+
+/* shop floor */
+#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.good{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:8px 4px 10px;border:2px solid transparent;border-radius:18px;background:#fff;text-align:center;cursor:pointer;word-break:keep-all}
+.good[aria-pressed=true]{border-color:var(--plum);background:#fff3f6}
+.good:active{transform:scale(.97)}
+.pic{display:block;width:100%;max-width:92px;aspect-ratio:1}
+.good small{font-size:.78rem;color:var(--ink-soft)}
+.good b{font-size:.95rem;font-weight:700;line-height:1.25;color:var(--navy);letter-spacing:-.02em}
+.price{margin-top:auto;padding-top:5px;font-size:.92rem;font-weight:700;color:#8b7480;font-variant-numeric:tabular-nums}
+.can .price{color:var(--price)}
+.got .price{color:var(--plum)}
+.fine{margin:18px 0 0;font-size:.85rem;color:var(--ink-soft);text-align:center;line-height:1.6;word-break:keep-all}
+
+/* showcase */
+#rank{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 12px}
+#rank b{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--plum)}
+#rank span{font-size:.95rem;color:var(--ink-soft)}
+#shelves{border:3px solid var(--navy);border-radius:20px;background:#f3d9cc;overflow:hidden}
+.plank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6px 0;border-bottom:12px solid var(--wood);box-shadow:inset 0 -3px 0 var(--navy)}
+.plank:last-child{border-bottom-width:16px}
+.spot{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 2px 8px;border:0;background:none;text-align:center}
+button.spot{cursor:pointer}
+div.spot .pic{opacity:.5}
+.spot small{max-width:100%;padding:1px 8px;border-radius:99px;font-size:.82rem;font-weight:600;color:var(--navy);word-break:keep-all}
+div.spot small{color:#8a6258;font-weight:500}
+.spot[aria-pressed=true] small{background:var(--plum);color:#fff}
+
+/* bankbook */
+#balance{padding:20px;border-radius:24px;background:var(--plum);color:#fff;margin-top:6px}
+#balance small{font-size:.95rem;opacity:.85}
+#money{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}
+#moneySay{margin:.2em 0 0;font-size:.95rem;opacity:.9}
+#bankView h2{margin:24px 0 8px;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.job b{font-size:1.05rem;font-weight:700;color:var(--navy)}
+.job em{grid-row:1;grid-column:2;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.job span{grid-column:1/-1;font-size:.9rem;color:var(--ink-soft)}
+.gauge{grid-column:1/-1;height:8px;margin-top:7px;border-radius:9px;background:#f1dcd3;overflow:hidden}
+.gauge i{display:block;height:100%;border-radius:9px;background:var(--brass)}
+.full .gauge i{background:var(--plum)}
+#book{margin:0;padding:0;list-style:none}
+#book li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#book time{color:var(--ink-soft);font-size:.92rem}
+#book b{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+#book .out{color:var(--price)}
+#book .none{display:block;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){.good:active{transform:none}}
