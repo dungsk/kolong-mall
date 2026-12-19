@@ -20,6 +20,8 @@ html{background:var(--sky-2)} /* else the body gradient starts over on every scr
 .mine{flex:none;font-weight:700;color:var(--plum)}
 
 /* shop floor */
+#realLink{display:block;margin:0 0 12px;padding:14px 16px;border-radius:18px;background:var(--plum);color:#fff;text-decoration:none;word-break:keep-all}
+#realLink b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:#ffd98a}
 #goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .good{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:8px 4px 10px;border:2px solid transparent;border-radius:18px;background:#fff;text-align:center;cursor:pointer;word-break:keep-all}
 .good[aria-pressed=true]{border-color:var(--plum);background:#fff3f6}
@@ -41,6 +43,7 @@ html{background:var(--sky-2)} /* else the body gradient starts over on every scr
 .plank:last-child{border-bottom-width:16px}
 .spot{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 2px 8px;border:0;background:none;text-align:center}
 button.spot{cursor:pointer}
+a.spot{text-decoration:none}
 div.spot .pic{opacity:.5}
 .spot small{max-width:100%;padding:1px 8px;border-radius:99px;font-size:.82rem;font-weight:600;color:var(--navy);word-break:keep-all}
 div.spot small{color:#8a6258;font-weight:500}

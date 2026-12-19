@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>명품 고르기</title>
+<meta name="description" content="진짜 명품 가방 17개를 실제 크기로 들어 보고, 물건을 넣어 보고, 값을 맞히는 쇼핑 게임">
+<meta property="og:title" content="명품 고르기"><meta property="og:description" content="버킨에 노트북이 들어갈까? 진짜 치수로 넣어 보고 진짜 값을 맞혀요"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-mall/real.html"><meta property="og:image" content="https://dungsk.github.io/kolong-mall/real-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4b1838">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/real.css">
+<script type="module" src="js/real.js"></script>
+</head>
+<body>
+<section id="front">
+  <div id="awning">
+    <p class="bar"><a href="../kolong/">‹ 평원</a><a href="./">명품관</a></p>
+    <h1>명품 고르기</h1>
+    <p class="lead">루이 비통, 샤넬, 에르메스, 구찌의 진짜 가방이에요. 진짜 치수로 물건을 넣어 보고, 진짜 값을 맞혀 봐요.</p>
+    <button id="start" type="button">코롱이 쇼핑 도와주기</button>
+    <p id="best" hidden></p>
+  </div>
+  <div id="window"></div>
+  <footer><p>그림은 모양만 보고 직접 그렸어요. 여기는 각 브랜드와 관계없고, 진짜 물건을 팔지 않아요.</p><p>값은 가방마다 적힌 날짜에 확인한 거라 지금 매장과 다를 수 있어요. 국내 값을 못 찾은 가방은 미국 값을 1달러 1,338원(2026년 12월 18일)으로 바꿨고, 미국 값에는 세금이 빠져 있어요. 크기는 겉에서 잰 값이라 속은 조금 더 좁아요.</p></footer>
+</section>
+
+<section id="shop" hidden>
+  <div class="ask"><img src="sprites/main.webp" alt="코롱이"><p><small class="turn"></small><b class="wish"></b></p></div>
+  <div id="racks"></div>
+  <p class="tip">가방을 눌러서 들어 봐요</p>
+  <button class="quit" type="button">그만 볼래</button>
+</section>
+
+<section id="counter" hidden>
+  <div class="ask"><img src="sprites/main.webp" alt="코롱이"><p><small class="turn"></small><b class="wish"></b></p></div>
+  <div id="table"><canvas id="desk" role="img" aria-label="계산대 위의 가방과 넣어 볼 물건"></canvas><p id="say" role="status"></p><div id="keys"></div></div>
+  <div id="info"></div>
+  <div id="acts"><button id="back" type="button">다시 걸기</button><button id="take" type="button">이걸로 할게</button></div>
+</section>
+
+<section id="till" hidden>
+  <h2>얼마일까?</h2>
+  <canvas id="tagged" aria-hidden="true"></canvas>
+  <p id="tillName"></p>
+  <output id="guess" for="slide"></output><p id="chicken"></p>
+  <input id="slide" type="range" min="0" max="100" value="50" aria-label="내가 찍은 값">
+  <p class="ends"><span>200만</span><span>3,000만</span></p>
+  <button id="pay" type="button">이 값에 찍기</button>
+</section>
+
+<section id="slip" hidden>
+  <div id="slot"></div><div id="paper"></div>
+  <button id="next" type="button">다음 부탁</button>
+</section>
+
+<section id="end" hidden>
+  <img id="endImg" alt=""><p id="score"></p><h2 id="title"></h2><ul id="bagsDone"></ul>
+  <button id="again" type="button">한 번 더 고르기</button><button id="home" type="button">가방 구경하기</button>
+</section>
+<div id="toast" hidden></div>
+</body>
+</html>

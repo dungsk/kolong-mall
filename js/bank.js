@@ -2,6 +2,7 @@
 import { $, el } from './ui.js';
 import { live } from './store.js';
 import { item } from './goods.js';
+import { bag, KEY } from './bags.js';
 import { dayWork, payLines, won, today, ymd, monthDay, GAME_MAX } from './core.js';
 import { money, pays } from './purse.js';
 
@@ -23,7 +24,7 @@ export function render() {
     const full = w[k] >= max, fill = el('i'); fill.style.width = Math.min(100, w[k] / max * 100) + '%';
     return el('a', { href, className: 'job' + (full ? ' full' : '') }, el('b', {}, name), el('span', {}, full ? '오늘 다 벌었어요' : pay), el('em', {}, k === 'game' ? `${w[k]}/${max}원` : `${w[k]}/${max}`), el('div', { className: 'gauge' }, fill));
   }));
-  const buys = live('buy').map(b => ({ date: ymd(new Date(b.at)), why: item(b.key)?.name || b.key, n: -b.price, at: b.at }));
+  const buys = live('buy').map(b => ({ date: ymd(new Date(b.at)), why: item(b.key)?.name || bag(b.key.replace(KEY, ''))?.name || b.key, n: -b.price, at: b.at }));
   const lines = [...payLines(pays()), ...buys].sort((a, b) => b.date.localeCompare(a.date) || (b.at || 0) - (a.at || 0));
   $('book').replaceChildren(...(lines.length ? lines.slice(0, SHOW).map(l => el('li', {}, el('time', {}, monthDay(l.date)), el('span', {}, l.why), el('b', { className: l.n < 0 ? 'out' : '' }, (l.n > 0 ? '+' : '') + won(l.n))))
     : [el('li', { className: 'none' }, '아직 들어온 월급이 없어요')]));

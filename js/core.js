@@ -73,3 +73,41 @@ export function mergeFile(map, f, remote, fileOf) {
   for (const k in map) if (fileOf(k, map[k]) === f && !(k in remote)) push = true;
   return { changed, push };
 }
+
+/* ---------- real bags (real.html): what goes in, what a customer asks for ---------- */
+const down = size => [...size].sort((a, b) => b - a);
+/** Centimetres missing for a thing to go into a bag, turned the best way. 0 or less: it fits. */
+export function shortBy(bag, thing) { const b = down(bag.size); return Math.round(Math.max(...down(thing.size).map((t, i) => t - b[i])) * 10) / 10; }
+export const fits = (bag, thing) => shortBy(bag, thing) <= 0;
+const volume = x => x.size.reduce((a, n) => a * n, 1);
+/** Things already inside plus one more: nothing packs without gaps, so nine tenths is full. */
+export const roomFor = (bag, inside, thing) => [...inside, thing].reduce((a, t) => a + volume(t), 0) <= volume(bag) * .9;
+
+/** wish: {story: bag id} or {thing} with {before: year} or {cap: won}. Returns why a bag is wrong, or '' when it is right. */
+export function whyNot(bag, wish) {
+  if (wish.story && bag.id !== wish.story) return 'story';
+  if (wish.thing && !fits(bag, wish.thing)) return 'thing';
+  if (wish.before && bag.year >= wish.before) return 'before';
+  if (wish.cap && bag.won > wish.cap) return 'cap';
+  return '';
+}
+const CAPS = [3000000, 5000000, 10000000, 15000000], YEARS = [1945, 1970, 2000];
+/** Four bags of which exactly one is right. kind: 'story' | 'before' | 'cap'. used: right answers that came up already. */
+export function makeWish(kind, bags, things, used = [], rnd = Math.random) {
+  const any = l => l[rnd() * l.length | 0], mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  for (;;) {
+    const wish = kind === 'story' ? { story: any(bags).id } : { thing: any(things), [kind]: any(kind === 'cap' ? CAPS : YEARS) };
+    const right = bags.filter(b => !whyNot(b, wish) && !used.includes(b.id)), wrong = why => mix(bags.filter(b => whyNot(b, wish) === why));
+    if (!right.length) continue;
+    if (kind === 'story') return { ...wish, bags: mix([...right, ...wrong('story').slice(0, 3)]) };
+    // both halves of the wish must matter, or reading one of them would do
+    const big = wrong('thing').filter(b => !whyNot(b, { ...wish, thing: null })), other = wrong(kind);
+    if (big.length && other.length && big.length + other.length >= 3) { const two = [big[0], other[0]]; return { ...wish, bags: mix([any(right), ...two, mix([...big.slice(1), ...other.slice(1)])[0]]) }; }
+  }
+}
+export const WISH = 60, TAG = 40; // points for the right bag, and for guessing its price
+/** Half or double the real price is worth nothing, within three percent is worth all. */
+export function guessScore(guess, real) { const off = Math.abs(Math.log2(guess / real)); return off <= Math.log2(1.03) ? TAG : Math.round(TAG * Math.max(0, 1 - off)); }
+/** 12350000 -> '1,235만 원' */
+export const manwon = n => Math.round(n / 10000).toLocaleString('ko-KR') + '만 원';
+export const shopper = s => s >= 270 ? '백화점이 먼저 전화하는 손님' : s >= 200 ? '직원이 물 떠다 주는 손님' : s >= 120 ? '거울만 보고 가는 손님' : '화장실 찾다 들어온 손님';
