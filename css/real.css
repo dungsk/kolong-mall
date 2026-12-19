@@ -37,7 +37,7 @@ footer{max-width:932px;margin:34px auto 0;padding:0 16px 34px;display:grid;gap:8
 .wish{display:block;font-size:1.17rem;font-weight:800;letter-spacing:-.035em;line-height:1.32}
 #shop{min-height:100svh;display:flex;flex-direction:column}
 #racks{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;margin-top:12px}
-#racks .peg{flex:1 1 0;min-width:0;min-height:60px}#racks .peg b{font-size:1.08rem}
+#racks .peg{flex:1 1 auto;min-width:min-content;min-height:60px}#racks .peg b{font-size:1.08rem}
 .tip{margin-top:8px!important;text-align:center;font-weight:700;color:#7a4a63}
 .quit{align-self:center;min-height:44px;padding:0 20px;border:0;background:none;font-weight:600;color:#7a4a63;text-decoration:underline;text-underline-offset:4px}
 
